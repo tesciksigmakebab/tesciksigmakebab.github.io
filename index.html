@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AZBEST — wiedza, ryzyko, bezpieczne postępowanie</title>
+  <meta name="description" content="Nowoczesny, profesjonalny serwis o azbeście: czym jest, jakie niesie ryzyko i jak bezpiecznie z nim postępować." />
+  <meta property="og:title" content="AZBEST — wiedza, ryzyko, bezpieczne postępowanie" />
+  <meta property="og:description" content="Czym jest azbest, jak go rozpoznać i co zrobić, by było bezpiecznie." />
+  <meta name="theme-color" content="#0B0B0E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B0B0E'/%3E%3Cpath d='M12 44 L32 12 L52 44 Z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
+  <style>
+    /* ====== DESIGN SYSTEM ====== */
+    :root {
+      --bg: #0B0B0E;
+      --surface: #121217;
+      --ink: #E6E6EA;
+      --muted: #A9ABB3;
+      --accent: #5CF0C2;
+      --accent-2: #7AA6FF;
+      --warning: #FFD166;
+      --danger: #FF6B6B;
+      --grid-max: 1200px;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 10px 30px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.02);
+      --shadow-soft: 0 12px 24px rgba(0,0,0,.25);
+      --trans: 200ms cubic-bezier(.2,.8,.2,1);
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #FAFAFC;
+        --surface: #FFFFFF;
+        --ink: #0D0F14;
+        --muted: #4B4F5C;
+        --accent: #0AAE84;
+        --accent-2: #2056E6;
+        --shadow: 0 8px 24px rgba(0,0,0,.08);
+        --shadow-soft: 0 8px 18px rgba(0,0,0,.06);
+      }
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100% }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: radial-gradient(1200px 500px at 80% -10%, rgba(92,240,194,.10), transparent 60%) ,
+                  radial-gradient(800px 500px at -10% 0%, rgba(122,166,255,.10), transparent 60%),
+                  var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      letter-spacing: 0.2px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ====== LAYOUT ====== */
+    .wrap { max-width: var(--grid-max); margin: 0 auto; padding: 0 20px }
+    header.site {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: saturate(1.2) blur(10px);
+      background: color-mix(in oklab, var(--bg) 80%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+    }
+    .nav {
+      display: grid; grid-template-columns: auto 1fr auto; align-items: center;
+      gap: 16px; padding: 14px 0;
+    }
+    .brand {
+      display: inline-grid; grid-auto-flow: column; gap: 10px; align-items: center;
+      text-decoration: none; color: var(--ink);
+    }
+    .brand .logo {
+      width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow-soft);
+      display: grid; place-items: center;
+    }
+    .brand b { font-weight: 800; letter-spacing: .6px }
+    nav a {
+      color: var(--muted); text-decoration: none; padding: 10px 12px; border-radius: 10px;
+      transition: color var(--trans), background var(--trans);
+    }
+    nav a:hover, nav a[aria-current="page"] { color: var(--ink); background: color-mix(in oklab, var(--ink) 6%, transparent) }
+
+    .cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 90%, transparent), var(--surface));
+      box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+      transition: transform var(--trans), border-color var(--trans);
+    }
+    .cta:hover { transform: translateY(-1px); border-color: color-mix(in oklab, var(--accent) 30%, transparent) }
+
+    /* ====== HERO ====== */
+    .hero {
+      padding: clamp(48px, 8vw, 96px) 0;
+      display: grid; gap: 28px;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 56px); align-items: center;
+    }
+    @media (max-width: 980px) { .hero-grid { grid-template-columns: 1fr } }
+    h1 {
+      font-size: clamp(36px, 6vw, 64px);
+      line-height: 1.05; margin: 0 0 10px; letter-spacing: -0.02em;
+    }
+    .lead { font-size: clamp(16px, 2.4vw, 22px); color: var(--muted); margin: 0 0 22px }
+    .hero .stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .stat {
+      padding: 16px; border-radius: var(--radius);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 85%, transparent), var(--surface));
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+    }
+    .stat b { font-size: clamp(18px, 2.5vw, 24px) }
+    .panel {
+      border-radius: calc(var(--radius) + 2px);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 92%, transparent), var(--surface));
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      box-shadow: var(--shadow);
+      overflow: clip;
+    }
+    .panel-media {
+      aspect-ratio: 4/3; display: grid; place-items: center; position: relative;
+      background:
+        conic-gradient(from 180deg at 50% 50%, color-mix(in oklab, var(--accent) 15%, transparent), transparent 30%, color-mix(in oklab, var(--accent-2) 15%, transparent) 60%, transparent),
+        radial-gradient(60% 60% at 50% 50%, color-mix(in oklab, var(--ink) 8%, transparent), transparent 70%);
+    }
+    .chip {
+      position: absolute; inset: auto 16px 16px auto;
+      background: var(--bg); color: var(--ink); padding: 8px 12px; border-radius: 999px;
+      border: 1px solid color-mix(in oklab, var(--ink) 15%, transparent);
+      font-size: 14px; display: inline-flex; gap: 8px; align-items: center;
+    }
+
+    /* ====== SECTIONS ====== */
+    section { padding: clamp(32px, 6vw, 72px) 0 }
+    h2 { font-size: clamp(26px, 4vw, 40px); letter-spacing: -0.01em; margin: 0 0 18px }
+    p { margin: 0 0 12px }
+    .grid { display: grid; gap: 18px }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)) }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)) }
+    @media (max-width: 980px) { .grid-2, .grid-3 { grid-template-columns: 1fr } }
+
+    .card {
+      padding: 18px; border-radius: var(--radius);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--surface) 92%, transparent), var(--surface));
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+    }
+    .badge { font: 600 13px/1 var(--font); color: var(--ink); background: color-mix(in oklab, var(--ink) 10%, transparent); padding: 8px 10px; border-radius: 999px; display: inline-block }
+
+    /* ====== STEPPER ====== */
+    .stepper { counter-reset: step; display: grid; gap: 14px }
+    .step {
+      display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start;
+      padding: 16px; border-radius: var(--radius-sm);
+      border: 1px dashed color-mix(in oklab, var(--ink) 18%, transparent);
+      background: color-mix(in oklab, var(--surface) 85%, transparent);
+    }
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid; place-items: center;
+      width: 36px; height: 36px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #000; font-weight: 800;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* ====== TABLE ====== */
+    .table {
+      width: 100%; border-collapse: collapse; overflow: hidden; border-radius: var(--radius);
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      background: var(--surface);
+    }
+    .table th, .table td { padding: 14px 16px; text-align: left; }
+    .table thead th {
+      font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+      border-bottom: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+    }
+    .table tbody tr + tr td { border-top: 1px solid color-mix(in oklab, var(--ink) 8%, transparent) }
+    .table .ok { color: var(--accent) }
+    .table .no { color: var(--danger) }
+
+    /* ====== ACCORDION ====== */
+    details.faq {
+      border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      border-radius: var(--radius);
+      background: color-mix(in oklab, var(--surface) 92%, transparent);
+      padding: 16px 18px;
+      transition: border-color var(--trans), background var(--trans);
+    }
+    details.faq[open] { background: color-mix(in oklab, var(--surface) 85%, transparent); }
+    details.faq + details.faq { margin-top: 12px }
+    details.faq summary {
+      list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px;
+      font-weight: 700;
+    }
+    details.faq summary::-webkit-details-marker { display: none }
+    details.faq summary .icon { transition: transform var(--trans) }
+    details.faq[open] summary .icon { transform: rotate(45deg) }
+
+    /* ====== CALLOUTS ====== */
+    .callout {
+      padding: 16px; border-radius: var(--radius);
+      background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 6%, var(--surface)), var(--surface));
+      border: 1px solid color-mix(in oklab, var(--accent) 30%, transparent);
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      padding: 28px 0; border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      color: var(--muted);
+    }
+
+    /* ====== UTIL ====== */
+    .sr-only { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .kicker { letter-spacing: .22em; text-transform: uppercase; font-weight: 800; color: var(--accent) }
+    .nowrap { white-space: nowrap }
+    .mono { font-family: var(--mono) }
+    .center { text-align: center }
+    .spacer { height: 16px }
+    .ghost { opacity: .7 }
+    .grid-hero-icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .icon-tile {
+      border-radius: 14px; padding: 14px;
+      background: color-mix(in oklab, var(--ink) 6%, transparent);
+      display: grid; place-items: center; aspect-ratio: 1;
+    }
+
+    /* Print-friendly */
+    @media print {
+      header.site, .cta, .chip { display: none !important }
+      body { background: #fff; color: #000 }
+      .panel, .card, .callout, .table { box-shadow: none; border-color: #0003 }
+    }
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-current="page">
+        <span class="logo" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Logo">
+            <path d="M12 2l9 5v10l-9 5-9-5V7l9-5zm0 3.2L6 8v8l6 3.2L18 16V8l-6-2.8z"/>
+          </svg>
+        </span>
+        <b>AZBEST.info</b>
+      </a>
+
+      <nav aria-label="Główna nawigacja">
+        <a href="#czym-jest">Czym jest</a>
+        <a href="#ryzyko">Ryzyko</a>
+        <a href="#rozpoznanie">Rozpoznanie</a>
+        <a href="#postepowanie">Postępowanie</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="cta" href="#kontakt" aria-label="Przejdź do kontaktu">
+        <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 5a2 2 0 012-2h4l2 3h8a2 2 0 012 2v9a2 2 0 01-2 2H4a2 2 0 01-2-2V5z"/></svg>
+        Kontakt
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="kicker">Bezpieczeństwo i wiedza</span>
+          <h1>Azbest — fakty, ryzyka i <span class="nowrap">bezpieczne postępowanie</span></h1>
+          <p class="lead">Azbest to grupa minerałów włóknistych stosowanych m.in. w płytach falistych, izolacjach i uszczelnieniach. Włókna azbestu są niebezpieczne po uwolnieniu do powietrza — dlatego kluczem jest <b>minimalizacja pylenia</b> i <b>postępowanie zgodne z przepisami</b>.</p>
+          <div class="hero tools">
+            <div class="stats">
+              <div class="stat"><b>6</b><br><span class="ghost">typów minerałów azbestu</span></div>
+              <div class="stat"><b>0</b><br><span class="ghost">bezpiecznego poziomu ekspozycji</span></div>
+              <div class="stat"><b>24/7</b><br><span class="ghost">dostęp do wiedzy</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-media" aria-hidden="true">
+            <div class="grid-hero-icons">
+              <div class="icon-tile" title="Płyta falista">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M3 7c3-4 6 4 9 0s6 4 9 0v10c-3 4-6-4-9 0s-6-4-9 0V7z"/></svg>
+              </div>
+              <div class="icon-tile" title="Maska ochronna">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a6 6 0 00-6 6v3a6 6 0 006 6 6 6 0 006-6V9a6 6 0 00-6-6zm-5 6h10v1a5 5 0 01-10 0V9z"/></svg>
+              </div>
+              <div class="icon-tile" title="Ostrzeżenie pył">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="currentColor"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+              </div>
+            </div>
+
+            <span class="chip">
+              <svg class="icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M4 11h16v2H4z"/></svg>
+              Zasada: nie pylić
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="czym-jest">
+      <div class="wrap grid grid-2">
+        <div class="card">
+          <h2>Czym jest azbest?</h2>
+          <p>To wspólna nazwa dla <b>włóknistych krzemianów</b>, m.in. chryzotylu (azbest biały) oraz amfiboli (amosyt, krokidolit i inne). Ceniono go za odporność na ogień, chemikalia i ścieranie.</p>
+          <p>Najczęstsze wyroby zawierające azbest:</p>
+          <ul>
+            <li>płyty faliste i płaskie (tzw. eternit),</li>
+            <li>izolacje termiczne i akustyczne,</li>
+            <li>uszczelki, okładziny hamulcowe (historycznie),</li>
+            <li>rury i przewody, masy natryskowe.</li>
+          </ul>
+          <div class="callout">
+            <b>Klucz:</b> wyroby są stosunkowo bezpieczne, <i>dopóki są nienaruszone</i>. Ryzyko rośnie przy cięciu, wierceniu, kruszeniu i starzeniu materiału.
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 id="ryzyko">Ryzyko zdrowotne</h2>
+          <p>Wdychanie włókien może prowadzić do chorób układu oddechowego, w tym:</p>
+          <ul>
+            <li><b>azbestoza</b> (zwłóknienie płuc),</li>
+            <li><b>rak płuca</b>,</li>
+            <li><b>międzybłoniak opłucnej</b> (związany niemal wyłącznie z azbestem),</li>
+            <li>przewlekłe zapalenia opłucnej.</li>
+          </ul>
+          <p>Skutki pojawiają się zwykle po latach, a <b>bezpiecznego progu narażenia nie ustalono</b>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="rozpoznanie">
+      <div class="wrap">
+        <h2>Jak wstępnie rozpoznać wyrób z azbestem</h2>
+        <div class="grid grid-3">
+          <div class="card">
+            <span class="badge">Pokrycia dachowe</span>
+            <p>Płyty faliste z lat 60–90. Szare, ciężkie, matowe. Typowe fale 6–8. Często z nalotem porostów.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Rury/izolacje</span>
+            <p>Stare rury wod.-kan. i izolacje parowe. Kruche krawędzie, pylą przy uszkodzeniu.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Masy natryskowe</span>
+            <p>Warstwy na sufitach/konstukcjach w obiektach z lat 70–80. Bardzo niebezpieczne przy naruszeniu.</p>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+
+        <table class="table" role="table" aria-label="Proste wskazówki rozpoznania">
+          <thead>
+            <tr><th>Cecha</th><th>Może wskazywać na azbest</th><th>Uwagi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Rok montażu</td><td class="ok">~1960–1998</td><td>Po 2000 r. rzadko, zwykle bez azbestu.</td></tr>
+            <tr><td>Reakcja na wiercenie</td><td class="ok">Silne pylenie</td><td><b>Nie testuj!</b> To niebezpieczne — obserwacja historyczna.</td></tr>
+            <tr><td>Wygląd</td><td class="ok">Szarość, włóknista struktura</td><td>Bez badań lab. <i>nie ma pewności</i>.</td></tr>
+            <tr><td>Oznaczenia</td><td class="no">Brak = niepewność</td><td>Decydujące są badania próbki.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout" role="note" aria-label="Uwaga">
+          <b>Uwaga:</b> Jedynym pewnym sposobem identyfikacji jest <b>badanie laboratoryjne</b> próbki pobranej w sposób bezpieczny (najlepiej przez uprawniony podmiot).
+        </div>
+      </div>
+    </section>
+
+    <section id="postepowanie">
+      <div class="wrap grid grid-2">
+        <div>
+          <h2>Co robić — bezpieczne postępowanie</h2>
+          <div class="stepper">
+            <div class="step">
+              <div></div>
+              <div>
+                <b>Nie naruszaj materiału.</b> Nie wierć, nie tnij, nie łam. Ogranicz wibracje i przepływ osób.
+              </div>
+            </div>
+            <div class="step">
+              <div></div>
+              <div>
+                <b>Oceń stan i ryzyko.</b> Spękania, kruszenie, uszkodzenia mechaniczne i pylenie to sygnał do działania.
+              </div>
+            </div>
+            <div class="step">
+              <div></div>
+              <div>
+                <b>Skontaktuj się z uprawnioną firmą.</b> Demontaż i transport wymagają kwalifikacji, procedur i odpowiedniego sprzętu.
+              </div>
+            </div>
+            <div class="step">
+              <div></div>
+              <div>
+                <b>Utylizacja zgodna z przepisami.</b> Odpady trafiają na wyznaczone składowiska. <i>Samodzielne wyrzucanie jest zabronione.</i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Środki ochrony podczas incydentu</h2>
+          <ul>
+            <li>Półmaska z filtrem P3 lub lepszym, szczelne dopasowanie.</li>
+            <li>Odzież jednorazowa z kapturem, rękawice, ochraniacze obuwia.</li>
+            <li>Minimalizacja pyłu: zwilżanie mgłą/wodą, brak sprężonego powietrza.</li>
+            <li>Strefa pracy wyłączona, oznakowana, bez osób postronnych.</li>
+          </ul>
+          <p class="ghost"><small>W praktyce — zleć to specjalistom.</small></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <h2>FAQ — najczęstsze pytania</h2>
+
+        <details class="faq">
+          <summary>Czy azbest jest groźny, jeśli go nie ruszam?
+            <span class="icon" aria-hidden="true">＋</span>
+          </summary>
+          <div class="spacer"></div>
+          <p>Ryzyko jest <i>niskie</i>, jeśli wyrób jest szczelny i nienaruszony. Monitoruj stan. Przy uszkodzeniach kontaktuj specjalistów.</p>
+        </details>
+
+        <details class="faq">
+          <summary>Czy mogę sam zdjąć eternit z dachu?
+            <span class="icon" aria-hidden="true">＋</span>
+          </summary>
+          <div class="spacer"></div>
+          <p>Demontaż powinny prowadzić <b>uprawnione firmy</b> z odpowiednimi procedurami, zabezpieczeniami i pozwoleniami. Samodzielny demontaż jest obarczony dużym ryzykiem i może być niezgodny z prawem lokalnym.</p>
+        </details>
+
+        <details class="faq">
+          <summary>Jak wygląda transport i utylizacja?
+            <span class="icon" aria-hidden="true">＋</span>
+          </summary>
+          <div class="spacer"></div>
+          <p>Materiały pakuje się w szczelne, oznakowane opakowania (folia o odpowiedniej grubości), a następnie przewozi pojazdami dopuszczonymi do przewozu odpadów niebezpiecznych. Ostatecznie trafiają na dedykowane składowiska.</p>
+        </details>
+
+        <details class="faq">
+          <summary>Czy mogę zakryć stary azbest nową warstwą?
+            <span class="icon" aria-hidden="true">＋</span>
+          </summary>
+          <div class="spacer"></div>
+          <p>Inkorporowanie („encapsulation”) bywa stosowane po ocenie ryzyka przez specjalistów. W wielu przypadkach zaleca się jednak docelowe <b>usunięcie</b> w zgodzie z przepisami.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="kontakt">
+      <div class="wrap grid grid-2">
+        <div class="card">
+          <h2>Formularz kontaktowy</h2>
+          <form id="form" class="grid" aria-label="Formularz kontaktowy">
+            <label>
+              <span class="sr-only">Imię</span>
+              <input required name="name" placeholder="Imię i nazwisko" aria-label="Imię i nazwisko" />
+            </label>
+            <label>
+              <span class="sr-only">E-mail</span>
+              <input required type="email" name="email" placeholder="E-mail" aria-label="E-mail" />
+            </label>
+            <label>
+              <span class="sr-only">Wiadomość</span>
+              <textarea required name="message" rows="5" placeholder="Opisz sprawę (lokalizacja, rodzaj wyrobu, stan)..." aria-label="Wiadomość"></textarea>
+            </label>
+            <button class="cta" type="submit">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg>
+              Wyślij zapytanie
+            </button>
+            <p id="msg" class="ghost" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Informacja prawna</h2>
+          <p>Przepisy i wytyczne dot. azbestu różnią się w zależności od kraju i regionu. Przed działaniem skonsultuj się z lokalnymi urzędami i specjalistami. Ten serwis ma charakter informacyjny i nie zastępuje opinii eksperckiej.</p>
+          <p class="ghost"><small>Wersja demonstracyjna — treści mogą wymagać dostosowania do lokalnych regulacji.</small></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      © <span id="year"></span> AZBEST.info — Projekt modernistyczny. Wszelkie prawa zastrzeżone.
+    </div>
+  </footer>
+
+  <script>
+    // Prosty JS: rok w stopce, obsługa formularza, płynne przewijanie, focus styles
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('form');
+    const msg = document.getElementById('msg');
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      // Demo: zamiast wysyłki — pokazujemy payload
+      msg.innerHTML = "Dziękujemy! Twoja wiadomość (demo) została lokalnie zapisana.";
+      msg.classList.remove('error');
+      try {
+        const key = 'azbest-form-' + Date.now();
+        localStorage.setItem(key, JSON.stringify(data));
+      } catch {}
+      form.reset();
+    });
+
+    // Smooth scroll dla linków nawigacji
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (ev) => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) {
+          ev.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+          history.replaceState(null, '', '#'+id);
+        }
+      })
+    });
+
+    // Widoczny focus dla dostępności
+    function setFocusStyles() {
+      const css = `
+        :focus-visible {
+          outline: 2px solid color-mix(in oklab, var(--accent) 60%, white);
+          outline-offset: 2px;
+          border-radius: 8px;
+        }`;
+      const style = document.createElement('style'); style.innerHTML = css; document.head.appendChild(style);
+    }
+    setFocusStyles();
+  </script>
+
+  <!-- A11y: pola formularza -->
+  <style>
+    input, textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent);
+      background: color-mix(in oklab, var(--surface) 92%, transparent); color: var(--ink);
+      transition: border-color var(--trans), background var(--trans), box-shadow var(--trans);
+      font: 500 16px/1.4 var(--font);
+    }
+    input::placeholder, textarea::placeholder { color: var(--muted) }
+    input:hover, textarea:hover { border-color: color-mix(in oklab, var(--accent) 20%, transparent) }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 30%, transparent) }
+    button.cta { cursor: pointer; border: 1px solid color-mix(in oklab, var(--ink) 12%, transparent) }
+  </style>
+</body>
+</html>
